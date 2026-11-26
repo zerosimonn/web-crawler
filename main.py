@@ -1,6 +1,7 @@
 import asyncio
 import sys
-from crawl import crawl_site_async 
+from crawl import crawl_site_async
+from json_report import write_json_report
 
 async def main():
     print("Hello from web-crawler!")
@@ -22,9 +23,9 @@ async def main():
         BASE_URL = sys.argv[1]
         print(f"starting crawl of: {BASE_URL}...")
         page_data = await crawl_site_async(BASE_URL) #this is a dict
-
         for page in page_data.values():
             print(f"Found {len(page['outgoing_links'])} outgoing links on {page['url']}")
+        write_json_report(page_data)
         sys.exit(0)
         
 if __name__ == "__main__":
